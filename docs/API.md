@@ -77,7 +77,7 @@ Both require the header `Authorization: Bearer <CRON_SECRET>` and return `401` o
 
 ### `GET /api/health`
 ```json
-{ "config": { "supabase": true, "gemini": true, "geminiModel": "gemini-2.5-flash", "gnews": false, "cronSecret": true },
+{ "config": { "supabase": true, "gemini": true, "geminiModel": "gemini-3.8-flash", "gnews": false, "cronSecret": true },
   "jobs": [ … last 15 job runs … ],
   "freshness": { "latestNavDate": "2026-12-04", "latestIndexDate": "2026-12-04", "newsCount": 30, "newsProvider": "google_news_rss",
                  "reportCount": 1, "latestReportWeek": "2026-12-05" } }

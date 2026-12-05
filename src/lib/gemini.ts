@@ -6,7 +6,9 @@ import { z } from "zod";
 import { VERDICTS } from "./returns";
 import { countSentences } from "./text";
 
-export const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+export const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-3.8-flash";
+/** Tried in order if the configured model is retired (404) or unavailable. */
+const FALLBACK_MODELS = ["gemini-flash-latest", "gemini-3.5-flash"];
 
 export function isGeminiConfigured() {
   const k = process.env.GEMINI_API_KEY?.trim();
@@ -69,19 +71,30 @@ export async function generateReportWithGemini(input: unknown, expectedCodes: nu
   if (!key || !isGeminiConfigured()) throw new Error("GEMINI_API_KEY is not configured");
   const ai = new GoogleGenAI({ apiKey: key });
   let lastErr = "";
+  const models = [GEMINI_MODEL, ...FALLBACK_MODELS.filter((m) => m !== GEMINI_MODEL)];
+  let mi = 0;
   for (let attempt = 0; attempt < 3; attempt++) {
+    const model = models[mi];
     const correction = attempt > 0 ? `\n\nYour previous answer was rejected: ${lastErr}. Fix it and follow the rules exactly.` : "";
-    const res = await ai.models.generateContent({
-      model: GEMINI_MODEL,
+    let res;
+    try {
+      res = await ai.models.generateContent({
+      model,
       contents: [{ role: "user", parts: [{ text: `Here is this week's data as JSON:\n${JSON.stringify(input)}${correction}` }] }],
       config: {
         systemInstruction: SYSTEM_PROMPT,
         responseMimeType: "application/json",
         responseSchema,
         temperature: 0.3,
-        maxOutputTokens: 4096,
+        maxOutputTokens: 8192,
       },
     });
+    } catch (e) {
+      const msg = e instanceof Error ? e.message : String(e);
+      lastErr = `${model}: ${msg.slice(0, 200)}`;
+      if (/404|not found|no longer available|unavailable|503/i.test(msg) && mi < models.length - 1) mi++;
+      continue;
+    }
     const text = res.text ?? "";
     try {
       const parsed = ReportSchema.parse(JSON.parse(text));
@@ -90,7 +103,7 @@ export async function generateReportWithGemini(input: unknown, expectedCodes: nu
       if (missing.length) throw new Error(`missing funds ${missing.join(",")}`);
       const bad = parsed.funds.filter((f) => countSentences(f.summary) !== 3);
       if (bad.length) throw new Error(`summaries for ${bad.map((b) => b.scheme_code).join(",")} were not exactly three sentences`);
-      return { report: parsed, raw: JSON.parse(text), model: GEMINI_MODEL };
+      return { report: parsed, raw: JSON.parse(text), model };
     } catch (e) {
       lastErr = e instanceof Error ? e.message : String(e);
     }

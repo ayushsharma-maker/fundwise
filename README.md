@@ -69,7 +69,7 @@ All calculations live in [`src/lib/returns.ts`](src/lib/returns.ts) and are unit
 | S&P 500 / Nasdaq-100 in ₹ | Yahoo `^GSPC` / `^NDX` × `USDINR=X` | Converted to INR, matching how Indian FoFs are valued |
 | Short-duration debt benchmark | — | CRISIL indices are licensed with no free feed, so the fund is compared with its **category average** (documented in the UI) |
 | Macro news | [GNews API](https://gnews.io) when `GNEWS_API_KEY` is set, otherwise Google News RSS | Headlines tagged by deterministic keyword rules |
-| AI | Google Gemini Flash (`gemini-2.5-flash` by default) | Server-side only, structured JSON output validated with zod |
+| AI | Google Gemini Flash (`gemini-3.8-flash` by default) | Server-side only, structured JSON output validated with zod |
 
 ## Tech stack
 
@@ -95,7 +95,7 @@ Create a Supabase project, then run [`supabase/schema.sql`](supabase/schema.sql)
 | `SUPABASE_URL` | yes | server | Supabase → Project Settings → API |
 | `SUPABASE_SERVICE_ROLE_KEY` | yes | server only | Supabase → Project Settings → API Keys (`service_role` or a `sb_secret_…` key) |
 | `GEMINI_API_KEY` | yes (reports) | server only | https://aistudio.google.com/apikey |
-| `GEMINI_MODEL` | no | server | defaults to `gemini-2.5-flash` |
+| `GEMINI_MODEL` | no | server | defaults to `gemini-3.8-flash` |
 | `GNEWS_API_KEY` | no | server only | https://gnews.io (falls back to Google News RSS) |
 | `CRON_SECRET` | yes (prod) | server only | any long random string; Vercel Cron sends it as a Bearer token |
 
