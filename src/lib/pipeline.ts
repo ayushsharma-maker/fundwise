@@ -5,7 +5,7 @@ import { addDays, todayIST } from "./dates";
 import { db, upsertChunked } from "./supabase";
 import { fetchSchemeHistory, type SchemeHistory } from "./sources/mfapi";
 import { fetchAmfiSchemes, type AmfiScheme } from "./sources/amfi";
-import { fetchYahooDaily } from "./sources/yahoo";
+import { fetchYahooDaily, fetchYahooQuote } from "./sources/yahoo";
 import { fetchMacroNews } from "./sources/news";
 import { mapLimit } from "./sources/http";
 import { peerGroupFor, roleLabelFor, selectPeers, suggestBenchmark } from "./mapping";
@@ -62,8 +62,18 @@ export async function syncFund(fund: Pick<FundRow, "scheme_code"> & Partial<Fund
   };
   const { error } = await db().from("funds").update(patch).eq("scheme_code", fund.scheme_code);
   if (error) throw new Error(error.message);
-  await upsertChunked("nav_history", navRows(fund.scheme_code, h.series), "scheme_code,nav_date");
-  return { ...fund, ...patch, series: h.series, group };
+  // AMFI's NAVAll.txt is the official source and is often a day or two ahead of MFAPI:
+  // append its latest NAV when it is newer than MFAPI's last point.
+  const series = [...h.series];
+  if (amfiRow?.nav && amfiRow.date && amfiRow.date > (series.at(-1)?.date ?? "")) {
+    series.push({ date: amfiRow.date, value: amfiRow.nav });
+  }
+  const rows = navRows(fund.scheme_code, series);
+  if (amfiRow?.nav && amfiRow.date && series.at(-1)?.date === amfiRow.date && amfiRow.date > (h.series.at(-1)?.date ?? "")) {
+    rows[rows.length - 1].source = "amfi_navall";
+  }
+  await upsertChunked("nav_history", rows, "scheme_code,nav_date");
+  return { ...fund, ...patch, series, group };
 }
 
 async function refreshBenchmark(b: BenchmarkRow): Promise<number> {
@@ -144,8 +154,13 @@ async function refreshMarketSnapshots() {
     const asOf = series.at(-1)?.date;
     if (!asOf) continue;
     const r = computeAllReturns(series, asOf);
+    let level = series.at(-1)!.value;
+    if (idx.key === "SMALLCAP100") {
+      // returns come from the ETF proxy; the displayed level is the real index quote
+      level = (await fetchYahooQuote("^CNXSC").catch(() => null)) ?? level;
+    }
     await db().from("market_snapshots").upsert({
-      as_of: asOf, index_key: idx.key, close: series.at(-1)!.value,
+      as_of: asOf, index_key: idx.key, close: level,
       change_1w: r["1W"]?.value ?? null, change_1m: r["1M"]?.value ?? null, change_ytd: r.YTD?.value ?? null,
       source: idx.key === "SMALLCAP100" ? "yahoo:SML100CASE.NS (ETF proxy)" : "yahoo",
     }, { onConflict: "as_of,index_key" });

@@ -186,12 +186,15 @@ export async function getPortfolioAnalytics(): Promise<PortfolioAnalytics> {
   const invested = fa.filter((f) => f.fund.invested_amount != null);
   const totalInvested = invested.length ? invested.reduce((s, f) => s + Number(f.fund.invested_amount), 0) : null;
 
+  const { data: snaps } = await db().from("market_snapshots").select("index_key, as_of, close").order("as_of", { ascending: false }).limit(9);
   const market: MarketIndex[] = MARKET_INDICES.map((m) => {
     const series = benches.get(m.key) ?? [];
-    const latest = series.at(-1) ?? null;
+    const last = series.at(-1) ?? null;
+    const snap = (snaps ?? []).find((x) => x.index_key === m.key && x.as_of === last?.date);
+    const latest = last ? { date: last.date, value: snap?.close != null ? Number(snap.close) : last.value } : null;
     return {
       key: m.key, label: m.label, plain: m.plain, series, latest,
-      returns: computeAllReturns(series, latest?.date ?? todayIST()),
+      returns: computeAllReturns(series, last?.date ?? todayIST()),
       source: m.key === "SMALLCAP100" ? "Yahoo Finance · SML100CASE.NS ETF price (proxy)" : `Yahoo Finance · ${benchmarks.get(m.key)?.symbol ?? m.key}`,
     };
   });

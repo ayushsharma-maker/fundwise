@@ -28,3 +28,13 @@ export async function fetchYahooDaily(symbol: string, range = "2y"): Promise<Poi
   });
   return [...map.entries()].map(([date, value]) => ({ date, value })).sort((a, b) => (a.date < b.date ? -1 : 1));
 }
+
+/** Latest quote only (used for ^CNXSC, which has no published history). */
+export async function fetchYahooQuote(symbol: string): Promise<number | null> {
+  const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=5d&interval=1d`;
+  const res = await fetchWithRetry(url, { headers: { "User-Agent": "Mozilla/5.0 (compatible; FundwiseBot/1.0)" }, timeoutMs: 10_000, retries: 1 });
+  if (!res.ok) return null;
+  const json = (await res.json()) as { chart?: { result?: { meta?: { regularMarketPrice?: number } }[] } };
+  const p = json.chart?.result?.[0]?.meta?.regularMarketPrice;
+  return typeof p === "number" && p > 0 ? p : null;
+}

@@ -9,7 +9,8 @@ import { countSentences } from "./text";
 export const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
 
 export function isGeminiConfigured() {
-  return Boolean(process.env.GEMINI_API_KEY);
+  const k = process.env.GEMINI_API_KEY?.trim();
+  return Boolean(k && !/^paste-your|placeholder/i.test(k));
 }
 
 export const ReportSchema = z.object({
@@ -65,7 +66,7 @@ STRICT RULES
 
 export async function generateReportWithGemini(input: unknown, expectedCodes: number[]): Promise<{ report: GeminiReport; raw: unknown; model: string }> {
   const key = process.env.GEMINI_API_KEY;
-  if (!key) throw new Error("GEMINI_API_KEY is not configured");
+  if (!key || !isGeminiConfigured()) throw new Error("GEMINI_API_KEY is not configured");
   const ai = new GoogleGenAI({ apiKey: key });
   let lastErr = "";
   for (let attempt = 0; attempt < 3; attempt++) {
