@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FUNDWISE — Components Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root { --ink:#0b0c0b; --char:#17191a; --paper:#f3f2ec; --card:#fff; --line:#e1dfd6; --muted:#6b6e68; --lime:#c8f135; --forest:#0f3b2c; --forest2:#175a43; --mint:#dcefe4; --amber:#c98a12; --blue:#2f6fb5; --violet:#6d5bd0; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:Manrope, system-ui, sans-serif; font-size:13px; line-height:1.45; }
+  .wrap { max-width:1280px; margin:0 auto; padding:28px 20px 60px; }
+  h1,h2,h3 { font-family:"Bricolage Grotesque", sans-serif; letter-spacing:-0.03em; margin:0; }
+  code, .mono { font-family:"JetBrains Mono", monospace; font-size:11px; }
+  header.hero { background:var(--ink); color:#fff; border-radius:28px; padding:28px 30px; display:flex; flex-wrap:wrap; gap:20px; justify-content:space-between; align-items:flex-end; }
+  header.hero h1 { font-size:44px; line-height:.95; font-weight:800; }
+  header.hero h1 span { color:var(--lime); }
+  header.hero p { color:rgba(255,255,255,.7); max-width:620px; margin:10px 0 0; font-size:14px; }
+  .legend { display:flex; flex-wrap:wrap; gap:8px; }
+  .chip { display:inline-flex; align-items:center; gap:6px; border-radius:999px; padding:5px 10px; font-weight:700; font-size:11px; }
+  .dot { width:9px; height:9px; border-radius:50%; display:inline-block; }
+
+  .lane { margin-top:14px; border-radius:24px; padding:16px; position:relative; }
+  .lane > .lt { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+  .lane > .lt h2 { font-size:18px; font-weight:800; }
+  .lane > .lt .tag { font-size:10px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; opacity:.7; }
+  .grid { display:grid; gap:10px; }
+  .g6 { grid-template-columns:repeat(6,1fr); } .g5 { grid-template-columns:repeat(5,1fr); } .g4 { grid-template-columns:repeat(4,1fr); } .g3 { grid-template-columns:repeat(3,1fr); } .g2 { grid-template-columns:repeat(2,1fr); }
+  @media (max-width:900px){ .g6,.g5,.g4 { grid-template-columns:repeat(2,1fr);} .g3{grid-template-columns:1fr;} header.hero h1{font-size:34px;} }
+  .box { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:10px 12px; }
+  .box b { display:block; font-size:13px; }
+  .box .mono { color:var(--muted); display:block; margin-top:2px; word-break:break-all; }
+  .box p { margin:5px 0 0; color:var(--muted); font-size:11.5px; }
+  .dark { background:var(--char); color:#fff; }
+  .dark .box { background:#22262a; border-color:#30353a; color:#fff; }
+  .dark .box .mono, .dark .box p { color:rgba(255,255,255,.6); }
+
+  .l-client { background:#fff; border:1px solid var(--line); }
+  .l-api { background:var(--ink); color:#fff; }
+  .l-api .box { background:#1d2022; border-color:#2c3033; color:#fff; } .l-api .box .mono, .l-api .box p { color:rgba(255,255,255,.6); }
+  .l-api .box.cron { border-color:var(--lime); }
+  .l-core { background:var(--mint); }
+  .l-ext { background:#fff; border:1px dashed #b9b6aa; }
+  .l-db { background:var(--forest); color:#fff; }
+  .l-db .box { background:#174a39; border-color:#24614c; color:#fff; } .l-db .box .mono, .l-db .box p { color:rgba(255,255,255,.65); }
+
+  .arrow { text-align:center; font-weight:800; font-size:11px; color:var(--muted); padding:6px 0 0; letter-spacing:.06em; }
+  .arrow::before { content:"▼  "; color:var(--ink); }
+  .gem { border:2px solid var(--violet) !important; }
+  .gem b::after { content:" ✦"; color:var(--violet); }
+
+  section.flow { margin-top:22px; display:grid; grid-template-columns:1.25fr 1fr; gap:14px; }
+  @media (max-width:900px){ section.flow { grid-template-columns:1fr; } }
+  .panel { background:#fff; border:1px solid var(--line); border-radius:24px; padding:18px; }
+  .panel h3 { font-size:20px; font-weight:800; margin-bottom:10px; }
+  ol.steps { margin:0; padding:0; list-style:none; counter-reset:s; }
+  ol.steps li { counter-increment:s; position:relative; padding:8px 0 8px 40px; border-bottom:1px solid var(--line); }
+  ol.steps li:last-child { border:0; }
+  ol.steps li::before { content:counter(s); position:absolute; left:0; top:7px; width:26px; height:26px; border-radius:50%; background:var(--lime); font-weight:800; display:grid; place-items:center; font-size:12px; }
+  table { width:100%; border-collapse:collapse; font-size:12px; }
+  th { text-align:left; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); border-bottom:1px solid var(--line); padding:6px 6px; }
+  td { border-bottom:1px solid var(--line); padding:6px; vertical-align:top; }
+  .foot { margin-top:18px; color:var(--muted); font-size:11px; }
+  svg text { font-family:Manrope, sans-serif; }
+  @media print { body { background:#fff; } .wrap { padding:0; } .lane, .panel, header.hero { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <div class="chip" style="background:var(--lime);color:var(--ink)">MESA C4 · AI &amp; its Applications · Final</div>
+      <h1 style="margin-top:12px">FUNDWISE <span>Components Map</span></h1>
+      <p>Every box below exists in the codebase (paths shown). Data flows top to bottom: the browser calls Next.js API routes. Server modules fetch public data, compute every number deterministically and store it in Supabase. Gemini Flash only turns those numbers into words.</p>
+    </div>
+    <div class="legend">
+      <span class="chip" style="background:#fff;color:var(--ink)"><span class="dot" style="background:var(--ink)"></span>Frontend</span>
+      <span class="chip" style="background:#2a2d2e;color:#fff"><span class="dot" style="background:var(--lime)"></span>API / Cron</span>
+      <span class="chip" style="background:var(--mint);color:var(--forest)"><span class="dot" style="background:var(--forest2)"></span>Server logic</span>
+      <span class="chip" style="background:#fff;color:var(--ink);border:1px dashed #999"><span class="dot" style="background:var(--amber)"></span>External</span>
+      <span class="chip" style="background:var(--forest);color:#fff"><span class="dot" style="background:#7fd1ae"></span>Supabase</span>
+      <span class="chip" style="background:#fff;color:var(--violet);border:2px solid var(--violet)">✦ Gemini Flash</span>
+    </div>
+  </header>
+
+  <!-- LAYER 1: FRONTEND -->
+  <div class="lane l-client">
+    <div class="lt"><h2>1 · Frontend: Next.js App Router (React 19, Tailwind 4, Recharts)</h2><span class="tag">Vercel · server components + client islands</span></div>
+    <div class="grid g5">
+      <div class="box"><b>Landing</b><span class="mono">src/app/page.tsx</span><p>Editorial hero with live portfolio card.</p></div>
+      <div class="box"><b>Overview dashboard</b><span class="mono">(app)/dashboard/page.tsx</span><p>Value or return, 1W/1M/YTD, health, verdict, best/weakest, market, fund table.</p></div>
+      <div class="box"><b>My funds + Add/Remove</b><span class="mono">(app)/funds/page.tsx</span><p>AddFundForm (validate → preview → add), RemoveFundButton.</p></div>
+      <div class="box"><b>Fund detail</b><span class="mono">(app)/funds/[code]/page.tsx</span><p>Comparison chart, traceable returns, FundSettings.</p></div>
+      <div class="box"><b>Benchmarks</b><span class="mono">(app)/benchmarks/page.tsx</span><p>Fund vs benchmark vs category, source-mapping table.</p></div>
+      <div class="box"><b>Market intelligence</b><span class="mono">(app)/market/page.tsx</span><p>Nifty 50 / Midcap 150 / Smallcap 100, news and impact.</p></div>
+      <div class="box"><b>Weekly reports</b><span class="mono">(app)/reports/page.tsx · [week]/page.tsx</span><p>Gemini reports, multi-week trend, Gemini input JSON.</p></div>
+      <div class="box"><b>Onboarding</b><span class="mono">(app)/onboarding/page.tsx</span><p>HoldingsForm: optional units and invested amount.</p></div>
+      <div class="box"><b>Settings &amp; data status</b><span class="mono">(app)/settings/page.tsx</span><p>Connections, freshness, cron schedule, job log.</p></div>
+      <div class="box"><b>Shared UI</b><span class="mono">components/ui.tsx · charts.tsx · AppNav.tsx · Actions.tsx</span><p>Delta, Tip (jargon tooltips), cards, charts, nav, loading/error states.</p></div>
+    </div>
+    <div class="arrow">fetch() from client islands · direct server calls from server components</div>
+  </div>
+
+  <!-- LAYER 2: API -->
+  <div class="lane l-api">
+    <div class="lt"><h2>2 · Backend: Next.js API routes (Node runtime)</h2><span class="tag">src/app/api/**/route.ts</span></div>
+    <div class="grid g6">
+      <div class="box"><b>Funds</b><span class="mono">GET/POST /api/funds</span><p>List · add by scheme code (zod-validated, 12-fund limit).</p></div>
+      <div class="box"><b>Fund</b><span class="mono">PATCH/DELETE /api/funds/:code</span><p>Units, benchmark override · soft remove.</p></div>
+      <div class="box"><b>Scheme lookup</b><span class="mono">GET /api/schemes/search · /:code</span><p>Search and validate against MFAPI, with benchmark/peer preview.</p></div>
+      <div class="box"><b>Refresh</b><span class="mono">POST /api/refresh</span><p>Manual full refresh (throttled 60 s).</p></div>
+      <div class="box"><b>Reports</b><span class="mono">POST /api/reports/generate · GET /api/reports[/:week]</span><p>Generate (throttled) · history.</p></div>
+      <div class="box"><b>Health</b><span class="mono">GET /api/health</span><p>Config flags and data freshness (no secrets).</p></div>
+    </div>
+    <div class="grid g2" style="margin-top:10px">
+      <div class="box cron"><b>⏱ Vercel Cron: daily</b><span class="mono">GET /api/cron/daily · 0 18 * * 1-5 (11:30 PM IST)</span><p>Bearer CRON_SECRET → refreshAll(): NAVs, benchmarks, category averages, market, news.</p></div>
+      <div class="box cron"><b>⏱ Vercel Cron: Saturday report</b><span class="mono">GET /api/cron/weekly · 30 2 * * 6 (Sat 8:00 AM IST)</span><p>refreshAll() → generateWeeklyReport() → weekly snapshot upsert.</p></div>
+    </div>
+    <div class="arrow" style="color:rgba(255,255,255,.6)">calls server modules</div>
+  </div>
+
+  <!-- LAYER 3: CORE -->
+  <div class="lane l-core">
+    <div class="lt"><h2>3 · Server modules: data processing &amp; business logic</h2><span class="tag">src/lib · server-only</span></div>
+    <div class="grid g4">
+      <div class="box"><b>Pipeline</b><span class="mono">lib/pipeline.ts</span><p>refreshAll, syncFund, onboardFund, refreshBenchmark, refreshPeerGroup, buildCategoryIndex, refreshNews. Idempotent upserts, logs job_runs.</p></div>
+      <div class="box"><b>Returns engine</b><span class="mono">lib/returns.ts · dates.ts</span><p>1W/1M/YTD windows, on-or-before lookup, gap rules, excess (pts), portfolio return, signal, rule verdict. Unit-tested.</p></div>
+      <div class="box"><b>Source-mapping layer</b><span class="mono">lib/mapping.ts</span><p>Scheme → benchmark, scheme → peer group, friendly label, peer selection (12 Direct-Growth peers).</p></div>
+      <div class="box"><b>Analytics read model</b><span class="mono">lib/analytics.ts</span><p>Loads series from Supabase and computes every figure shown, with dates and sources.</p></div>
+      <div class="box gem"><b>Gemini integration</b><span class="mono">lib/gemini.ts · text.ts</span><p>System prompt, JSON schema, zod validation, exactly-3-sentence check, up to 3 attempts.</p></div>
+      <div class="box"><b>Report builder</b><span class="mono">lib/reports.ts</span><p>Builds the Gemini input (numbers, market, news, previous weeks), stores the report and per-fund summaries.</p></div>
+      <div class="box"><b>Explain (no AI)</b><span class="mono">lib/explain.ts · format.ts</span><p>Deterministic plain-language gap sentences, market-vs-fund diagnosis.</p></div>
+      <div class="box"><b>Infra helpers</b><span class="mono">lib/supabase.ts · api.ts · status.ts · sources/http.ts</span><p>Service-role client, pagination, chunked upserts, cron auth, throttling, retry/timeout.</p></div>
+    </div>
+    <div class="arrow">reads public data · writes/reads Postgres · prompts Gemini</div>
+  </div>
+
+  <!-- LAYER 4: EXTERNAL + DB -->
+  <div class="grid g2" style="margin-top:0">
+    <div class="lane l-ext">
+      <div class="lt"><h2>4a · External integrations</h2><span class="tag">lib/sources/*</span></div>
+      <div class="grid g2">
+        <div class="box"><b>MFAPI.in</b><span class="mono">sources/mfapi.ts · api.mfapi.in/mf/:code</span><p>NAV history, scheme meta, search (AMFI mirror).</p></div>
+        <div class="box"><b>AMFI NAVAll.txt</b><span class="mono">sources/amfi.ts</span><p>Official SEBI categories, used for the peer universe and validation.</p></div>
+        <div class="box"><b>Yahoo Finance</b><span class="mono">sources/yahoo.ts · v8/finance/chart</span><p>^NSEI, NIFTYMIDCAP150.NS, NIFTYSMLCAP250.NS, SML100CASE.NS (proxy), ^GSPC×USDINR=X…</p></div>
+        <div class="box"><b>News API</b><span class="mono">sources/news.ts</span><p>GNews API (key) → fallback Google News RSS. Keyword tagging by fund category.</p></div>
+        <div class="box gem" style="grid-column:span 2"><b>Google Gemini Flash</b><span class="mono">@google/genai · gemini-2.5-flash · responseSchema JSON</span><p>Receives only pre-computed numbers and headlines. Writes the market summary, 3 sentences per fund and a verdict with reason. Instructed to use correlation, not causation, and give no advice.</p></div>
+      </div>
+    </div>
+    <div class="lane l-db">
+      <div class="lt"><h2>4b · Supabase Postgres</h2><span class="tag">supabase/schema.sql · RLS on, no public policies</span></div>
+      <div class="grid g3">
+        <div class="box"><b>funds</b><p>portfolio, benchmark_key, peer_group_key, units</p></div>
+        <div class="box"><b>benchmarks</b><p>catalogue: provider, symbol, fx, proxy/TRI notes</p></div>
+        <div class="box"><b>nav_history</b><p>PK (scheme_code, nav_date)</p></div>
+        <div class="box"><b>benchmark_history</b><p>PK (benchmark_key, value_date)</p></div>
+        <div class="box"><b>peer_groups</b><p>category, filter, member_codes[]</p></div>
+        <div class="box"><b>category_returns</b><p>avg 1W/1M/YTD per as-of date</p></div>
+        <div class="box"><b>category_index_history</b><p>equal-weighted peer index (charts)</p></div>
+        <div class="box"><b>market_snapshots</b><p>Nifty 50/Mid150/Small100 per date</p></div>
+        <div class="box"><b>news_events</b><p>unique url, tags[]</p></div>
+        <div class="box"><b>weekly_reports</b><p>unique week_ending, verdict, input_payload</p></div>
+        <div class="box"><b>report_fund_summaries</b><p>3-sentence summary + numbers (weekly snapshot)</p></div>
+        <div class="box"><b>job_runs</b><p>scheduler audit log, per-step status</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOWS -->
+  <section class="flow">
+    <div class="panel">
+      <h3>Data flow: Saturday report (cron, 8:00 AM IST)</h3>
+      <ol class="steps">
+        <li><b>Vercel Cron</b> calls <code>/api/cron/weekly</code> with <code>Bearer CRON_SECRET</code>. Unauthorised calls get 401.</li>
+        <li><b>pipeline.refreshAll</b> downloads AMFI NAVAll.txt, then MFAPI history for each active fund → upsert <code>nav_history</code> and fill <code>funds</code> metadata.</li>
+        <li>Benchmarks and the three market indices come from Yahoo (USD indices × USD/INR) → upsert <code>benchmark_history</code>.</li>
+        <li><b>mapping.selectPeers</b> picks ≤12 Direct-Growth peers per fund. Their NAVs give the category average for the fund's as-of date → <code>category_returns</code>, <code>category_index_history</code>.</li>
+        <li><b>returns.computeAllReturns</b> → <code>market_snapshots</code>. News comes from GNews/RSS, tagged → <code>news_events</code>.</li>
+        <li><b>analytics.getPortfolioAnalytics</b> computes fund, benchmark and category returns, gaps (pts), signals and the rule verdict.</li>
+        <li><b>reports.buildReportInput</b> packs the rounded numbers, index moves, this week's headlines and the previous 4 weeks into JSON.</li>
+        <li><b>gemini.generateReportWithGemini</b> sends the system prompt, JSON and responseSchema. zod validates the output, checks there are exactly 3 sentences per fund and that every fund is present, and retries up to 3 times.</li>
+        <li>Upsert <code>weekly_reports</code> (unique week_ending) and replace <code>report_fund_summaries</code>, giving the weekly snapshot used for multi-week trends. Log <code>job_runs</code>.</li>
+        <li>Meera opens <code>/reports/[week]</code>: three sentences per fund, verdict, numbers and the exact Gemini input.</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <h3>Data flow: add a fund (no code changes)</h3>
+      <ol class="steps">
+        <li>User types a scheme code (or searches by name) in <b>AddFundForm</b>.</li>
+        <li><code>GET /api/schemes/:code</code> validates via MFAPI and previews category, latest NAV, suggested benchmark and peer group.</li>
+        <li><code>POST /api/funds</code> (zod) upserts <code>funds</code>, then <b>pipeline.onboardFund</b> stores NAV history, maps the benchmark, refreshes its history and builds the peer group and category average.</li>
+        <li>The page refreshes. The fund appears everywhere (dashboard, benchmarks, next report).</li>
+        <li><code>DELETE /api/funds/:code</code> soft-removes it. History and past reports stay intact.</li>
+      </ol>
+      <h3 style="margin-top:18px">Where each number comes from</h3>
+      <table>
+        <tr><th>Number</th><th>Source → code</th></tr>
+        <tr><td>Latest NAV</td><td>MFAPI → nav_history</td></tr>
+        <tr><td>1W / 1M / YTD</td><td>returns.computeReturn</td></tr>
+        <tr><td>Benchmark return</td><td>Yahoo → benchmark_history → computeReturn</td></tr>
+        <tr><td>Category average</td><td>AMFI peers + MFAPI → mean()</td></tr>
+        <tr><td>Gap (pts)</td><td>returns.excess</td></tr>
+        <tr><td>Signal / verdict</td><td>returns.fundSignal / ruleVerdict</td></tr>
+        <tr><td>Report text</td><td>Gemini Flash (words only)</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <p class="foot">FUNDWISE · Next.js 15 · Supabase · Gemini Flash · Vercel. Source of truth: the GitHub repository. Technical explanation: docs/COMPONENTS_MAP.md. Informational tool, not investment advice.</p>
+</div>
+</body>
+</html>

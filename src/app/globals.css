@@ -1,26 +1,106 @@
 @import "tailwindcss";
 
+/* FUNDWISE design tokens
+   Identity: Pilo-style editorial black/white + electric lime.
+   Interface: fintech dashboard on warm off-white with forest-green depth. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink: #0b0c0b;          /* near-black, primary text + dark cards */
+  --charcoal: #17191a;     /* secondary dark surface */
+  --graphite: #2a2d2e;
+  --paper: #f3f2ec;        /* warm off-white page */
+  --card: #ffffff;
+  --line: #e4e2da;
+  --muted: #6b6e68;
+  --lime: #c8f135;         /* electric lime accent */
+  --lime-deep: #a6d10f;
+  --forest: #0f3b2c;       /* deep forest green */
+  --forest-2: #175a43;
+  --mint: #dcefe4;
+  --up: #12805c;           /* positive */
+  --down: #d1453b;         /* negative */
+  --amber: #c98a12;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: var(--ink);
+  --color-charcoal: var(--charcoal);
+  --color-graphite: var(--graphite);
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --color-lime: var(--lime);
+  --color-lime-deep: var(--lime-deep);
+  --color-forest: var(--forest);
+  --color-forest-2: var(--forest-2);
+  --color-mint: var(--mint);
+  --color-up: var(--up);
+  --color-down: var(--down);
+  --color-amber: var(--amber);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+  --radius-card: 1.75rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "ss01", "cv11";
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+.display {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+
+::selection {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+/* subtle concentric-ring motif borrowed from the reference cards */
+.rings {
+  background-image:
+    radial-gradient(circle at 100% 0%, transparent 0 38px, rgba(255,255,255,0.06) 39px 40px, transparent 41px 70px, rgba(255,255,255,0.05) 71px 72px, transparent 73px 104px, rgba(255,255,255,0.04) 105px 106px, transparent 107px);
+}
+
+.grid-map {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.rise { animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #ebe9e1 0%, #f6f5f0 50%, #ebe9e1 100%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s linear infinite;
+  border-radius: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise, .skeleton { animation: none; }
 }
