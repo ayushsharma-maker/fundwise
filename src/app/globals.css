@@ -4,6 +4,9 @@
    Identity: Pilo-style editorial black/white + electric lime.
    Interface: fintech dashboard on warm off-white with forest-green depth. */
 :root {
+  --font-display: "Bricolage Grotesque";
+  --font-body: "Manrope";
+  --font-mono: "JetBrains Mono";
   --ink: #0b0c0b;          /* near-black, primary text + dark cards */
   --charcoal: #17191a;     /* secondary dark surface */
   --graphite: #2a2d2e;
