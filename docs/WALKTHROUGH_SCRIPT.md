@@ -1,117 +1,104 @@
-# FUNDWISE: Walkthrough video script
+# FUNDWISE: Walkthrough video script (≤3 minutes)
 
-**Target length:** 6–8 minutes · **Record:** screen + voice (Loom, or OBS → unlisted YouTube) · **Share setting:** anyone with the link can view.
+Every screen, button and claim below was checked against the live app at **https://fundwise-three.vercel.app**. Nothing here describes a feature that isn't there.
 
-Before you start:
+**Numbers:** the figures quoted are from NAVs dated **4 Dec 2026**. They stay valid until the next daily refresh (Mon–Fri, 11:30 PM IST). If you record later, **read whatever is on screen** instead.
 
-- Open **https://fundwise-three.vercel.app** in a clean browser window (no extensions bar, zoom 100%).
-- Have a second tab ready with the GitHub repo and one with `/components-map.html`.
-- Check `/settings` shows fresh data. If the last refresh is old, press **Refresh data** a few minutes before recording.
-- The numbers on screen change every day. **Read the numbers you see**; don't memorise the ones in this script.
+**Pace:** about 150 words a minute. Each scene's lines are sized to its time slot, so don't add extra commentary.
 
 ---
 
-## 1. Intro (0:00 – 0:40) · Landing page `/`
+## Before you hit record
 
-**Show:** the landing page, scroll slowly through the hero.
-
-**Say:**
-
-> "Hi, I'm Ayush. This is FUNDWISE, a mutual fund tracker built for Meera, a 28-year-old with five SIPs who wants to understand her money without financial jargon.
-> It does four things: it fetches every fund's NAV daily from AMFI data, calculates weekly, monthly and year-to-date returns in code, compares each fund with its benchmark and its category average, and every Saturday morning Gemini writes her a plain-language report with a clear verdict.
-> There's no login. The links open for anyone, and the hero card is already showing her live portfolio numbers."
-
----
-
-## 2. Overview dashboard (0:40 – 1:50) · `/dashboard`
-
-**Show:** click into the app. Point at, in order: the 1W / 1M / YTD returns, the 6-month chart, the health score and verdict, best and weakest fund, the market snapshot, the fund table with sparklines.
-
-**Say:**
-
-> "This is the overview. At the top are week, month and year-to-date returns for the whole portfolio. Because Meera hasn't entered units, they're equal-weighted, and the page says so.
-> Here's the verdict: currently *[read verdict]*. It's one of three: *No action needed*, *One fund worth watching*, or *Consider reviewing your allocation*. The verdict comes from a fixed rule in code based on how many funds are behind their yardstick, not from the AI.
-> Best and weakest fund this week, a market snapshot, and every fund with a sparkline."
+1. **Browser:** one clean Chrome window, zoom 100%, bookmarks bar hidden, only two tabs:
+   - Tab 1: `https://fundwise-three.vercel.app`
+   - Tab 2: `https://fundwise-three.vercel.app/components-map.html`
+2. **Recorder:** Loom, 1080p, mic on, Do Not Disturb on.
+3. **Warm up:** click through every page once so nothing loads slowly on camera.
+4. **Rehearse the add-fund step once off camera**, then remove that fund again.
+5. **Don't press** *Refresh data* or *Generate this week's report* on camera. They're slow and rate-limited.
 
 ---
 
-## 3. My funds + adding a fund (1:50 – 3:10) · `/funds`
+## Scene 1: Hook · Landing `/` · 0:00–0:20
 
-**Show:** the five fund cards. Then, in **Add a fund**, type scheme code **`122639`** → validate → show the preview (name, category, suggested benchmark *Nifty 500 TRI*, peer group) → **Add**. Then **Remove** it again.
+**On screen:** top of the landing page, cursor resting on the hero card.
 
-**Say:**
+> "This is FUNDWISE, a mutual fund tracker for Meera, who has five SIPs and wants to understand them without jargon. It tracks every fund's NAV from AMFI data, compares each one with its benchmark and its category, and Gemini writes her a plain-English weekly report. No login needed."
 
-> "Her five funds: UTI Nifty 50 Index, HDFC Mid Cap, Nippon India Small Cap, HDFC Short Term debt, and Motilal Oswal S&P 500. Each card shows the scheme code, latest NAV with its date, the three returns, the gap to its yardstick, and a status.
-> Adding a fund needs no code changes, just a scheme code. Let me add Parag Parikh Flexi Cap, 122639. It validates the code, shows the latest NAV, and automatically maps a benchmark, Nifty 500, and a peer group of flexi-cap funds. Add… and it's in.
-> Removing is one click. It's a soft delete, so its history is kept."
+**Click:** **Open dashboard**.
 
 ---
 
-## 4. Fund detail (3:10 – 4:00) · `/funds/118989` (HDFC Mid Cap)
+## Scene 2: Overview · `/dashboard` · 0:20–0:50
 
-**Show:** the plain-language explanation, switch the chart 1M → 6M → 1Y, scroll to the returns table showing the exact NAV dates.
+**On screen:** scroll slowly from the return cards → **This week's verdict** → the **Your funds** table.
 
-**Say:**
+> "Her portfolio is up 0.25% this week, 1.56% this month and 5.39% this year. Every number is calculated in code from real NAVs. The verdict, No action needed, comes from a fixed rule: how many funds are behind their yardstick. And here's each fund against its benchmark, in percentage points."
 
-> "Opening one fund. The top explains the gap in plain English, written by deterministic code, not AI.
-> The chart compares the fund with its benchmark and its category average over different periods.
-> And this table makes every number traceable: it shows exactly which two NAV dates were used. Weekends and holidays use the last published NAV, and if the data's too old, it shows a dash instead of guessing."
+**Click:** **My funds** in the sidebar.
 
 ---
 
-## 5. Benchmarks and market (4:00 – 4:50) · `/benchmarks`, then `/market`
+## Scene 3: Add and remove a fund · `/funds` · 0:50–1:30
 
-**Show:** the fund / benchmark / category bars and the source-mapping table; then the market page's three indices and tagged news.
+**On screen:** scroll down to **Add a fund**.
 
-**Say:**
+**Do:** type `122639` in **Scheme code** → click **Validate**.
 
-> "Benchmarks puts each fund side by side with its benchmark and category for every period, with the gap in percentage points. This table shows where every benchmark comes from. I'm honest about limits: these are price indices, the Smallcap 100 uses an ETF proxy, and the debt fund is compared with its category because CRISIL indices aren't free.
-> The market page shows Nifty 50, Midcap 150 and Smallcap 100, plus the last week's macro news tagged by theme, and which of her funds each theme could affect."
+> "Adding a fund needs no code, just a scheme code. It validates it against AMFI and automatically picks a benchmark, the Nifty 500, and a peer group."
 
----
+**Click:** **Add to my portfolio**. Keep talking while it shows *"Adding & loading data…"*.
 
-## 6. The AI report (4:50 – 6:00) · `/reports`, then open the latest week
+> "It's now loading the full NAV history, benchmark and category data."
 
-**Show:** the report list and multi-week trend chart; open the latest report; scroll to the three-sentence summaries, the verdict and reason; finally expand **the exact JSON sent to Gemini**.
+**Do:** when it succeeds, scroll up to the new sixth card → click its **trash icon** → **OK**.
 
-**Say:**
+> "Removing is one click, and the stored history is kept."
 
-> "Every Saturday at 8 AM a Vercel cron job refreshes everything and asks Gemini Flash to write the report. Each fund gets exactly three sentences, plus an overall verdict with a specific reason. This week: *[read verdict and reason]*.
-> The key design choice is that Gemini never calculates anything. Here's the exact JSON it received: all the numbers were computed in code first. Gemini only turns them into words, its output is validated against a schema, and the three-sentence rule is checked.
-> Every week is saved as a snapshot in Supabase, which powers this multi-week trend."
+**Click:** the **HDFC Mid Cap Fund** card name.
 
 ---
 
-## 7. Onboarding and settings (6:00 – 6:40) · `/onboarding`, `/settings`
+## Scene 4: One fund, explained · `/funds/118989` · 1:30–2:00
 
-**Show:** the units / invested amount form (don't need to save), then settings: connection flags, data freshness, cron schedule, job history.
+**On screen:** the **In plain language** box, then scroll to **Returns, calculated and traceable**.
 
-**Say:**
+> "Each fund gets a plain-language explanation. This week it fell 0.18% while its index rose, so it flags the dip as fund-specific. And every return is traceable: this column shows exactly which NAV dates were used."
 
-> "If Meera enters her units, the dashboard switches to real rupee values. We never assume amounts.
-> Settings shows what's connected, how fresh the data is, the two cron schedules (daily after market close and Saturday morning), and a log of every job run with per-step results. Each step is isolated, so if one source fails the rest still update."
-
----
-
-## 8. Architecture + code (6:40 – 7:40) · `/components-map.html`, then GitHub
-
-**Show:** the components map diagram; then the GitHub repo: `src/lib/returns.ts`, `src/lib/gemini.ts`, `tests/`.
-
-**Say:**
-
-> "Here's the architecture. Next.js on Vercel, with pages, API routes and server modules. Data comes from MFAPI and AMFI for NAVs, Yahoo Finance for indices, and news from Google News. Everything is stored in Supabase with row-level security, and all API keys stay on the server. None reach the browser.
-> In the code, `returns.ts` holds all the financial maths, and it's unit-tested. `gemini.ts` holds the prompt, the schema and the validation."
+**Click:** **Reports** in the sidebar, then open the report for **week ending 5 Dec 2026**.
 
 ---
 
-## 9. Close (7:40 – 8:00)
+## Scene 5: The AI report · `/reports/2026-12-05` · 2:00–2:40
 
-> "So that's FUNDWISE: daily NAVs, accurate returns, honest benchmark comparisons, and a plain-language Saturday report Meera can actually act on. Thanks for watching."
+**On screen:** scroll through a couple of fund paragraphs → **Overall assessment** → click **See the exact data sent to Gemini**.
+
+> "Every Saturday, Gemini writes three sentences per fund and an overall verdict with a reason. The key design choice: Gemini never calculates anything. This is the exact data it received. All the numbers are computed in code first, and Gemini only puts them into words. Every report is stored in Supabase to track trends week by week."
+
+**Switch to Tab 2** (components map).
 
 ---
 
-### Checklist after recording
+## Scene 6: Architecture and close · `/components-map.html` · 2:40–3:00
 
-- [ ] The video is set to **anyone with the link** (open it in a private window to check).
-- [ ] The test fund (122639) was removed, so the live app shows the original five funds.
-- [ ] The video link is pasted into the form's **Walkthrough Video Link** field.
+**On screen:** scroll slowly down the components map.
+
+> "Under the hood: Next.js on Vercel, public data from AMFI and Yahoo Finance, Supabase for storage, and scheduled jobs that refresh daily and report every Saturday. That's FUNDWISE: accurate numbers and a report Meera can actually understand. Thanks for watching."
+
+**Stop recording.**
+
+---
+
+## Cut list, if you run over 3:00
+
+1. Drop the "It's now loading…" line in Scene 3 and trim the wait in editing.
+2. In Scene 4, skip the traceable-returns table.
+3. In Scene 6, cut the components map to 10 seconds.
+
+## After recording
+
+- [ ] Trim the start and end.
+- [ ] Open `/funds` and confirm only the original **5 funds** are listed.
+- [ ] Set the video to **Anyone with the link can view** and test the link in a private window.
+- [ ] Paste the link into the form's **Walkthrough Video Link** field.
