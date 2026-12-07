@@ -1,6 +1,6 @@
 # FUNDWISE: Components Map (technical explanation)
 
-Visual diagram: [`public/components-map.html`](../public/components-map.html), served live at `/components-map.html` on the deployment. A PDF export is in `docs/components-map.pdf`.
+Visual diagram: [`public/components-map.html`](../public/components-map.html), served live at https://fundwise-three.vercel.app/components-map.html.
 
 FUNDWISE is a Next.js 15 application deployed on Vercel. It has four layers, and every component listed here exists in the repository at the path shown.
 

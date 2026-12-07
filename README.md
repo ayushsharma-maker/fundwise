@@ -19,11 +19,11 @@ Every weekly snapshot is stored in **Supabase** for multi-week trend tracking. F
 
 | | |
 |---|---|
-| Live app | _see submission form_ (Vercel) |
-| Components Map | [`docs/components-map.html`](docs/components-map.html) · [`docs/COMPONENTS_MAP.md`](docs/COMPONENTS_MAP.md) |
+| Live app | https://fundwise-three.vercel.app |
+| Components Map | [live diagram](https://fundwise-three.vercel.app/components-map.html) ([`public/components-map.html`](public/components-map.html)) · [`docs/COMPONENTS_MAP.md`](docs/COMPONENTS_MAP.md) |
 | API reference | [`docs/API.md`](docs/API.md) |
 | Database schema | [`supabase/schema.sql`](supabase/schema.sql) · seed: [`supabase/seed.sql`](supabase/seed.sql) |
-| Test report | [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md) |
+| Tests | [`tests/`](tests/) (`npm test`) |
 | Walkthrough script | [`docs/WALKTHROUGH_SCRIPT.md`](docs/WALKTHROUGH_SCRIPT.md) |
 
 ## Features
